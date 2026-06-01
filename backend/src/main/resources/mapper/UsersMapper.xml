@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.axin.maillogin.repo.postgres.user.UsersMapper">
+
+    <select id="findByEmail"
+            resultType="com.axin.maillogin.repo.postgres.user.UsersEntity">
+
+        SELECT
+        id,
+        email,
+        created_at,
+        updated_at
+        FROM users
+        WHERE email = #{email}
+
+    </select>
+
+    <insert id="insert">
+
+        INSERT INTO users (
+        id,
+        email
+        )
+        VALUES (
+        #{id},
+        #{email}
+        )
+
+    </insert>
+
+</mapper>
